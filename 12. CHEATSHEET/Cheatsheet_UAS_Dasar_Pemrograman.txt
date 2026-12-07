@@ -1,0 +1,321 @@
+=====================================================================
+CHEATSHEET & RANGKUMAN UAS PRAKTIKUM DASAR PEMROGRAMAN (PASCAL)
+Live Coding - Selasa, 08 Desember 2026
+=====================================================================
+
+ISI:
+  0. Struktur dasar program
+  1. Tipe data & deklarasi
+  2. Operator
+  3. Input / Output
+  4. Percabangan (if & case-of)
+  5. Perulangan (for, while, repeat-until)
+  6. Validasi input
+  7. Array 1 dimensi
+  8. Subprogram (function & procedure)
+  9. Record & array of record
+ 10. Menu interaktif
+ 11. Cara compile & run (Free Pascal)
+ 12. Pengumpulan ke GitHub
+ 13. Kesalahan umum yang sering terjadi
+
+---------------------------------------------------------------------
+0. STRUKTUR DASAR PROGRAM
+---------------------------------------------------------------------
+Urutan bagian program (wajib berurutan):
+
+  program NamaProgram;
+  const   { konstanta, opsional }
+  type    { tipe bentukan, opsional }
+  var     { variabel }
+  <subprogram: function / procedure>   { opsional, tulis setelah var }
+  begin
+    { badan program / main }
+  end.
+
+Catatan: titik (.) setelah end terakhir menandakan akhir program.
+Semicolon (;) memisahkan statement, dan tidak wajib sebelum end.
+
+---------------------------------------------------------------------
+1. TIPE DATA & DEKLARASI
+---------------------------------------------------------------------
+  integer   : bilangan bulat, contoh 5, -3, 100
+  real      : bilangan desimal, contoh 3.14, 2.5
+  boolean   : true / false
+  char      : satu karakter, contoh 'A'
+  string    : teks, contoh 'Halo'
+
+  Contoh deklarasi:
+    var
+      n: integer;
+      harga: real;
+      lulus: boolean;
+      nama: string;
+
+  Konstanta:
+    const
+      MAKS = 50;
+
+---------------------------------------------------------------------
+2. OPERATOR
+---------------------------------------------------------------------
+  Aritmatika : +  -  *  /  div  mod
+     /   : pembagian hasil real (selalu real)
+     div : pembagian bulat (hasil integer), contoh 7 div 2 = 3
+     mod : sisa bagi,        contoh 7 mod 2 = 1
+
+  Perbandingan : =  <>  <  >  <=  >=
+  Logika       : and  or  not
+
+  Assignment (isi nilai) menggunakan :=  (bukan =)
+    total := total + 5;
+
+---------------------------------------------------------------------
+3. INPUT / OUTPUT
+---------------------------------------------------------------------
+  write('teks')        : tampil tanpa pindah baris
+  writeln('teks')      : tampil lalu pindah baris
+  writeln                : baris kosong
+  writeln('Hasil = ', x:0:2)  : x ditampilkan dengan 2 angka desimal
+                                 (format :lebar:desimal)
+
+  readln(x)            : baca input lalu pindah baris
+  readln(nama)         : baca string (bisa pakai spasi)
+
+  Contoh:
+    write('Masukkan umur: ');
+    readln(umur);
+
+---------------------------------------------------------------------
+4. PERCABANGAN
+---------------------------------------------------------------------
+  IF:
+    if nilai >= 60 then
+      writeln('Lulus')
+    else
+      writeln('Tidak lulus');
+
+    Jika lebih dari satu statement, pakai begin..end:
+    if x > 0 then
+    begin
+      writeln('Positif');
+      count := count + 1;
+    end
+    else
+    begin
+      writeln('Bukan positif');
+    end;
+
+  CASE-OF:
+    case pilihan of
+      1: writeln('Satu');
+      2: writeln('Dua');
+      3, 4: writeln('Tiga atau empat');
+    else
+      writeln('Lainnya');
+    end;
+
+  Catatan: tidak ada titik koma sebelum else di dalam case.
+
+---------------------------------------------------------------------
+5. PERULANGAN
+---------------------------------------------------------------------
+  FOR (jumlah pengulangan sudah pasti):
+    for i := 1 to 10 do
+      writeln(i);
+
+    for i := 10 downto 1 do   { menurun }
+      writeln(i);
+
+  WHILE (cek kondisi di awal, bisa 0 kali):
+    while x > 0 do
+    begin
+      writeln(x);
+      x := x - 1;
+    end;
+
+  REPEAT-UNTIL (cek kondisi di akhir, minimal 1 kali;
+                berhenti jika kondisi TRUE):
+    repeat
+      write('Masukkan 1-10: ');
+      readln(n);
+    until (n >= 1) and (n <= 10);
+
+  Perbedaan penting:
+    while      -> berjalan SELAMA kondisi true
+    repeat     -> berjalan SAMPAI kondisi true
+
+  Pola umum yang sering keluar:
+    - Deret: jumlah, faktorial, bilangan ganjil/genap
+    - Akumulasi: total := total + i;
+    - Pola bintang dengan for bersarang
+
+---------------------------------------------------------------------
+6. VALIDASI INPUT
+---------------------------------------------------------------------
+  Pola standar:
+    repeat
+      write('Masukkan nilai (0-100): ');
+      readln(nilai);
+      if (nilai < 0) or (nilai > 100) then
+        writeln('Input tidak valid!');
+    until (nilai >= 0) and (nilai <= 100);
+
+---------------------------------------------------------------------
+7. ARRAY 1 DIMENSI
+---------------------------------------------------------------------
+  Deklarasi:
+    const MAKS = 50;
+    var
+      nilai: array[1..MAKS] of real;
+
+  Akses elemen: nilai[i]
+
+  Pola standar (input, total, rata, max, min):
+    total := 0;
+    maks := nilai[1];
+    min  := nilai[1];      { inisialisasi dari elemen pertama }
+    for i := 1 to n do
+    begin
+      total := total + nilai[i];
+      if nilai[i] > maks then maks := nilai[i];
+      if nilai[i] < min  then min  := nilai[i];
+    end;
+    rata := total / n;
+
+  Catatan: rata-rata pakai / (real), bukan div.
+  Catatan: jika mencari index maks, simpan index-nya (idx := i).
+
+---------------------------------------------------------------------
+8. SUBPROGRAM (FUNCTION & PROCEDURE)
+---------------------------------------------------------------------
+  FUNCTION: menghasilkan NILAI (dipakai di ekspresi).
+    function Luas(p, l: real): real;
+    begin
+      Luas := p * l;          { nilai dikembalikan lewat nama fungsi }
+    end;
+
+    Pemanggilan: hasil := Luas(5, 3);
+                 writeln(Luas(5, 3):0:2);
+
+  PROCEDURE: melakukan AKSI (biasanya menampilkan/mengubah data),
+             tidak mengembalikan nilai.
+    procedure Tampil(x: integer);
+    begin
+      writeln('Nilai = ', x);
+    end;
+
+    Pemanggilan: Tampil(10);
+
+  Parameter:
+    - Nilai (by value)  : function F(x: integer)
+      perubahan di dalam TIDAK memengaruhi variabel asal.
+    - Referensi (var)   : procedure T(var x: integer)
+      perubahan di dalam MEMENGARUHI variabel asal.
+
+  Aturan soal Subprogram:
+    main program HANYA memanggil subprogram dan input/output.
+    Semua perhitungan dimasukkan ke dalam function/procedure.
+
+---------------------------------------------------------------------
+9. RECORD & ARRAY OF RECORD
+---------------------------------------------------------------------
+  Deklarasi tipe record:
+    type
+      Mahasiswa = record
+        nim: string[15];
+        nama: string[30];
+        nilai: real;
+      end;
+
+  Variabel dan akses field:
+    var
+      m: Mahasiswa;
+    m.nama := 'Budi';
+    readln(m.nilai);
+
+  Array of record:
+    type
+      Daftar = array[1..50] of Mahasiswa;
+    var
+      data: Daftar;
+    data[1].nama := 'Ani';
+    data[i].nilai := 80;
+
+  Pola rekap:
+    - Total nilai     : total := total + data[i].nilai;
+    - Jumlah lulus    : if data[i].nilai >= 60 then jumlahLulus := jumlahLulus + 1;
+    - Index tertinggi : simpan index, lalu tampilkan field-nya
+
+  Catatan: string[15] adalah string dengan panjang maksimum tertentu.
+
+---------------------------------------------------------------------
+10. MENU INTERAKTIF
+---------------------------------------------------------------------
+  Pola standar:
+    repeat
+      writeln('1. Tambah');
+      writeln('2. Kurang');
+      writeln('0. Keluar');
+      write('Pilih: ');
+      readln(pilihan);
+      case pilihan of
+        1: { aksi 1 };
+        2: { aksi 2 };
+        0: writeln('Selesai');
+      else
+        writeln('Pilihan tidak valid');
+      end;
+    until pilihan = 0;
+
+  Kunci: menu pakai repeat-until dan pilihan 0 untuk keluar.
+
+---------------------------------------------------------------------
+11. CARA COMPILE & RUN (FREE PASCAL)
+---------------------------------------------------------------------
+  Compile dari terminal:
+    fpc Soal1.pas
+    (menghasilkan file Soal1 atau Soal1.exe)
+
+  Jalankan:
+    ./Soal1          (Linux / macOS)
+    Soal1.exe        (Windows)
+
+  Di VS Code: pastikan extension Pascal aktif, lalu tekan Run / F5
+  atau compile dengan terminal seperti di atas.
+
+  Cek versi: fpc -iV
+
+---------------------------------------------------------------------
+12. PENGUMPULAN KE GITHUB
+---------------------------------------------------------------------
+  - Nama repositori: UAS-DP[NomorLab]-NIM
+    contoh: UAS-DP1-241401007
+  - Unggah 5 file: Soal1.pas, Soal2.pas, Soal3.pas, Soal4.pas, Soal5.pas
+  - Internet hanya dinyalakan saat sesi pengumpulan atas instruksi asisten.
+  - Pastikan nama file persis (huruf besar/kecil berpengaruh).
+
+---------------------------------------------------------------------
+13. KESALAHAN UMUM
+---------------------------------------------------------------------
+  - Lupa titik (.) di akhir program -> end. (wajib)
+  - Pakai = untuk assignment -> harus :=
+  - Semicolon sebelum else (pada if) -> error. Contoh salah:
+      if x > 0 then writeln('a');
+      else writeln('b');
+    Benar:
+      if x > 0 then writeln('a')
+      else writeln('b');
+  - Lupa begin..end pada blok lebih dari satu statement
+  - Pakai div untuk rata-rata -> hasil terpotong, gunakan /
+  - Lupa inisialisasi total := 0 sebelum akumulasi
+  - Index array keluar batas (misal nilai[0] pada array[1..50])
+  - Tulis perhitungan di main pada soal Subprogram (melanggar aturan)
+  - Variabel belum dideklarasi di bagian var
+  - Nama file tidak sesuai format Soal1.pas s.d. Soal5.pas
+
+=====================================================================
+CATATAN: Contoh program Soal1.pas s.d. Soal5.pas hanya untuk belajar
+dan memahami pola. Jangan menyalin kode ke ujian; ujian bersifat
+individu dan kode yang sama dapat dianggap plagiarisme.
+=====================================================================

@@ -1,0 +1,190 @@
+=====================================================================
+LATIHAN UAS DASAR PEMROGRAMAN (PASCAL) - SYARAT & CONTOH OUTPUT
+=====================================================================
+
+Keterangan: teks yang diketik user ditampilkan setelah tanda ":"
+Format tulisan bisa sedikit berbeda, yang penting nilainya benar.
+
+
+---------------------------------------------------------------------
+SOAL 1: PERULANGAN & VALIDASI INPUT
+---------------------------------------------------------------------
+Syarat:
+  - Minta input n menggunakan repeat-until. Rentang valid 1 sampai 20.
+    Jika tidak valid, tampilkan pesan dan minta input ulang.
+  - Tampilkan deret bilangan genap pertama sebanyak n suku, contoh untuk
+    n = 4: 2 + 4 + 6 + 8 = 20. Gunakan for.
+  - Minta bilangan bulat positif, lalu hitung hasil kali digit-digitnya
+    menggunakan while. Contoh: 234 menghasilkan 24.
+
+Contoh output:
+  Masukkan n (1..20): 25
+  Input tidak valid, coba lagi.
+  Masukkan n (1..20): 4
+  Deret bilangan genap: 2 + 4 + 6 + 8 = 20
+
+  Masukkan bilangan bulat positif: 234
+  Hasil kali digit dari 234 = 24
+
+
+---------------------------------------------------------------------
+SOAL 2: ARRAY 1 DIMENSI
+---------------------------------------------------------------------
+Syarat:
+  - Deklarasikan array suhu berukuran 10 dengan tipe real.
+  - Input 10 data suhu harian menggunakan for.
+  - Tampilkan total seluruh suhu.
+  - Tampilkan rata-rata suhu dengan dua angka desimal.
+  - Tampilkan suhu tertinggi beserta hari ke berapa terjadinya.
+  - Tampilkan suhu terendah beserta hari ke berapa terjadinya.
+
+Contoh output:
+  Masukkan suhu hari ke-1: 28.5
+  Masukkan suhu hari ke-2: 30.0
+  Masukkan suhu hari ke-3: 27.2
+  Masukkan suhu hari ke-4: 31.8
+  Masukkan suhu hari ke-5: 29.4
+  Masukkan suhu hari ke-6: 26.9
+  Masukkan suhu hari ke-7: 32.1
+  Masukkan suhu hari ke-8: 28.0
+  Masukkan suhu hari ke-9: 30.5
+  Masukkan suhu hari ke-10: 27.7
+
+  Total suhu        = 292.10
+  Rata-rata suhu    = 29.21
+  Suhu tertinggi    = 32.10 (hari ke-7)
+  Suhu terendah     = 26.90 (hari ke-6)
+
+
+---------------------------------------------------------------------
+SOAL 3: SUBPROGRAM (FUNCTION & PROCEDURE)
+---------------------------------------------------------------------
+Syarat:
+  - Buat function Faktorial(n: integer): integer yang menghitung n!.
+  - Buat function Kombinasi(n, r: integer): integer yang menghitung
+    C(n, r) dengan memanggil Faktorial. Rumus: n! / (r! x (n-r)!).
+  - Buat procedure CetakTabel yang menampilkan tabel C(n, r) untuk
+    n dari 1 sampai 5 dan r dari 0 sampai n. Procedure ini memanggil
+    function Kombinasi.
+  - Main program hanya boleh memanggil CetakTabel atau subprogram lain
+    dan membaca input. Dilarang ada perhitungan langsung di main program.
+
+Contoh output (program tidak meminta input):
+  C(n,r) untuk n = 1..5
+  n\r   0    1    2    3    4    5
+  1     1    1
+  2     1    2    1
+  3     1    3    3    1
+  4     1    4    6    4    1
+  5     1    5   10   10    5    1
+
+
+---------------------------------------------------------------------
+SOAL 4: RECORD & ARRAY OF RECORD
+---------------------------------------------------------------------
+Syarat:
+  - Deklarasikan tipe record Barang berisi: kode (string), nama (string),
+    harga (real), dan stok (integer).
+  - Deklarasikan array of record berisi 5 barang.
+  - Input data 5 barang dari user.
+  - Tampilkan total nilai persediaan, yaitu jumlah harga x stok seluruh
+    barang.
+  - Tampilkan nama barang dengan stok paling sedikit.
+  - Tampilkan daftar barang yang harganya di atas rata-rata harga semua
+    barang.
+
+Contoh output:
+  Data barang ke-1
+  Kode  : A001
+  Nama  : Pensil
+  Harga : 2500
+  Stok  : 20
+
+  Data barang ke-2
+  Kode  : B002
+  Nama  : Buku
+  Harga : 8000
+  Stok  : 15
+
+  Data barang ke-3
+  Kode  : C003
+  Nama  : Penghapus
+  Harga : 1500
+  Stok  : 40
+
+  Data barang ke-4
+  Kode  : D004
+  Nama  : Tas
+  Harga : 150000
+  Stok  : 3
+
+  Data barang ke-5
+  Kode  : E005
+  Nama  : Penggaris
+  Harga : 3000
+  Stok  : 8
+
+  Total nilai persediaan   = 704000
+  Stok paling sedikit      = Tas (3 pcs)
+  Harga di atas rata-rata  (rata-rata = 33000):
+    - Tas (150000)
+
+  Perhitungan:
+  2500 x 20 = 50000; 8000 x 15 = 120000; 1500 x 40 = 60000;
+  150000 x 3 = 450000; 3000 x 8 = 24000. Total = 704000.
+  Rata-rata harga = 165000 / 5 = 33000.
+
+
+---------------------------------------------------------------------
+SOAL 5: MENU INTERAKTIF
+---------------------------------------------------------------------
+Syarat:
+  - Tampilkan menu: (1) Hitung luas persegi, (2) Hitung luas lingkaran
+    dengan pi = 3.14, (3) Hitung volume kubus, (0) Keluar.
+  - Menu berulang menggunakan repeat-until sampai user memilih 0.
+  - Pilihan menu diproses menggunakan case-of.
+  - Untuk pilihan 1 sampai 3, minta ukuran yang diperlukan. Ukuran harus
+    lebih dari 0. Jika tidak, tampilkan pesan error dan minta input ulang.
+  - Jika pilihan di luar 0 sampai 3, tampilkan "Pilihan tidak tersedia".
+
+Contoh output:
+  ===== MENU =====
+  1. Hitung luas persegi
+  2. Hitung luas lingkaran (pi = 3.14)
+  3. Hitung volume kubus
+  0. Keluar
+  Pilih: 1
+  Masukkan sisi persegi: 0
+  Ukuran harus lebih dari 0, coba lagi.
+  Masukkan sisi persegi: 5
+  Luas persegi = 25.00
+
+  ===== MENU =====
+  ...
+  Pilih: 2
+  Masukkan jari-jari: 7
+  Luas lingkaran = 153.86
+
+  ===== MENU =====
+  ...
+  Pilih: 3
+  Masukkan panjang sisi kubus: 3
+  Volume kubus = 27.00
+
+  ===== MENU =====
+  ...
+  Pilih: 9
+  Pilihan tidak tersedia
+
+  ===== MENU =====
+  ...
+  Pilih: 0
+  Program selesai.
+
+  Perhitungan: 5 x 5 = 25; 3.14 x 7 x 7 = 153.86; 3 x 3 x 3 = 27.
+
+
+=====================================================================
+Kerjakan dulu tanpa melihat contoh, lalu cocokkan hasilnya dengan
+compiler lokal kamu.
+=====================================================================
